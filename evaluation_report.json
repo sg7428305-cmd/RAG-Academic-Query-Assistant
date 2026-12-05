@@ -1,0 +1,162 @@
+{
+  "tests_run": 4,
+  "retrieval_tests_with_expected_file": 3,
+  "retrieval_hits": 3,
+  "retrieval_hit_rate_percent": 100.0,
+  "indexed_pdf_count": 3,
+  "results": [
+    {
+      "question": "What is the difference between AI, ML, and Deep Learning?",
+      "expected_file": "AI_Machine_Learning_Test_Document.pdf",
+      "retrieval_hit": true,
+      "expected_terms_found": [
+        "artificial intelligence",
+        "machine learning",
+        "deep learning"
+      ],
+      "expected_terms_total": 3,
+      "source_count": 5,
+      "sources": [
+        {
+          "file": "AI_Machine_Learning_Test_Document.pdf",
+          "page": 2,
+          "distance": 0.6163
+        },
+        {
+          "file": "AI_Machine_Learning_Test_Document.pdf",
+          "page": 1,
+          "distance": 0.6849
+        },
+        {
+          "file": "AI_Machine_Learning_Test_Document.pdf",
+          "page": 1,
+          "distance": 1.0201
+        },
+        {
+          "file": "AI_Machine_Learning_Test_Document.pdf",
+          "page": 2,
+          "distance": 1.0501
+        },
+        {
+          "file": "AI_Machine_Learning_Test_Document.pdf",
+          "page": 1,
+          "distance": 1.1297
+        }
+      ],
+      "note": "Retrieval hit is not proof that the generated answer is correct. The unsupported question requires a separate answer-level check."
+    },
+    {
+      "question": "Explain precision and recall.",
+      "expected_file": "AI_Machine_Learning_Test_Document.pdf",
+      "retrieval_hit": true,
+      "expected_terms_found": [
+        "precision",
+        "recall"
+      ],
+      "expected_terms_total": 2,
+      "source_count": 5,
+      "sources": [
+        {
+          "file": "AI_Machine_Learning_Test_Document.pdf",
+          "page": 1,
+          "distance": 0.9124
+        },
+        {
+          "file": "AI_Machine_Learning_Test_Document.pdf",
+          "page": 2,
+          "distance": 1.1124
+        },
+        {
+          "file": "AI_Machine_Learning_Test_Document.pdf",
+          "page": 1,
+          "distance": 1.3736
+        },
+        {
+          "file": "DBMS.pdf.pdf",
+          "page": 4,
+          "distance": 1.3931
+        },
+        {
+          "file": "DBMS.pdf.pdf",
+          "page": 4,
+          "distance": 1.3931
+        }
+      ],
+      "note": "Retrieval hit is not proof that the generated answer is correct. The unsupported question requires a separate answer-level check."
+    },
+    {
+      "question": "What is DBMS?",
+      "expected_file": "DBMS.pdf.pdf",
+      "retrieval_hit": true,
+      "expected_terms_found": [
+        "dbms"
+      ],
+      "expected_terms_total": 1,
+      "source_count": 5,
+      "sources": [
+        {
+          "file": "DBMS.pdf.pdf",
+          "page": 1,
+          "distance": 0.6595
+        },
+        {
+          "file": "DBMS.pdf.pdf",
+          "page": 1,
+          "distance": 0.6595
+        },
+        {
+          "file": "DBMS.pdf.pdf",
+          "page": 2,
+          "distance": 0.6841
+        },
+        {
+          "file": "DBMS.pdf.pdf",
+          "page": 2,
+          "distance": 0.6841
+        },
+        {
+          "file": "DBMS.pdf.pdf",
+          "page": 2,
+          "distance": 0.6903
+        }
+      ],
+      "note": "Retrieval hit is not proof that the generated answer is correct. The unsupported question requires a separate answer-level check."
+    },
+    {
+      "question": "Explain quantum teleportation using my uploaded notes.",
+      "expected_file": null,
+      "retrieval_hit": null,
+      "expected_terms_found": [],
+      "expected_terms_total": 0,
+      "source_count": 5,
+      "sources": [
+        {
+          "file": "DBMS.pdf.pdf",
+          "page": 8,
+          "distance": 1.7192
+        },
+        {
+          "file": "DBMS.pdf.pdf",
+          "page": 8,
+          "distance": 1.7192
+        },
+        {
+          "file": "AI_Machine_Learning_Test_Document.pdf",
+          "page": 2,
+          "distance": 1.7198
+        },
+        {
+          "file": "Advanced Visuals in PowerBI.pdf",
+          "page": 1,
+          "distance": 1.7284
+        },
+        {
+          "file": "DBMS.pdf.pdf",
+          "page": 9,
+          "distance": 1.7311
+        }
+      ],
+      "note": "Retrieval hit is not proof that the generated answer is correct. The unsupported question requires a separate answer-level check."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+PHASE 7 - VOICE AND MULTILINGUAL SUPPORT
+
+New features
+1. Voice input: record a question in the browser and convert it to text using Groq Whisper (whisper-large-v3-turbo). Language detection is automatic.
+2. Multilingual answers: choose English, Hindi, Bengali, Tamil, Telugu, Marathi, Urdu, Spanish, French or German.
+3. Multilingual retrieval: when a non-English answer language is selected, the question is translated into English for retrieval against the existing English-oriented FAISS index. The original question is retained for the answer.
+4. Text-to-speech: optionally read new answers aloud using gTTS.
+5. Existing login, per-user workspaces, document uploads, RAG, comparison and analytics remain included.
+
+INSTALL
+1. Stop the running app (Ctrl+C).
+2. Back up your current project folder.
+3. Extract this ZIP.
+4. Replace app.py, requirements.txt, and the supplied src folder in your project with these versions.
+5. Keep your existing .env file and data folder. Do not overwrite either one.
+6. Install dependencies:
+   python -m pip install -r requirements.txt
+7. Ensure your .env contains:
+   GROQ_API_KEY=your_groq_api_key
+   GROQ_STT_MODEL=whisper-large-v3-turbo
+   GROQ_MODEL=openai/gpt-oss-120b
+8. Start the app:
+   python -m streamlit run app.py
+
+HOW TO USE
+- Choose an answer language above the chat section.
+- Expand "Ask using your voice", record, then click "Transcribe recording". The recognized text is submitted as the question.
+- Enable "Read answers aloud" to hear newly generated answers.
+- For Hindi or another non-English language, choose that language before asking. The app translates the query to English for searching your indexed documents and asks the model to answer in the selected language.
+
+IMPORTANT NOTES
+- Voice input needs browser microphone permission. Microphone access normally works on localhost or an HTTPS deployment.
+- Speech recognition uses the Groq API and requires a valid API key, internet access, and available model quota. It may incur API usage.
+- Text-to-speech uses gTTS and requires internet access. Audio is generated for newly generated answers, not old chat messages.
+- Multilingual retrieval currently translates the question to English; document embeddings are not rebuilt. For best retrieval quality, English-language source documents are recommended. Technical terms and proper names may not translate perfectly.
+- If Groq returns a rate-limit or model-access error, wait for quota reset or verify model availability in your Groq account.
+- Keep .env private. Never share your API key.

@@ -1,0 +1,34 @@
+# Phase 4 – Multi-Document Comparison
+
+## Features
+- Select 2–4 documents already indexed in the FAISS knowledge base.
+- Compare topics, concepts/definitions, methods, or exam-relevant coverage.
+- Generate a report covering each document, similarities, differences, unique information, combined takeaways, and evidence references.
+- Download the comparison as Markdown.
+- Handles Groq 429 rate-limit errors with a user-friendly message.
+
+## Installation
+1. Stop Streamlit with Ctrl+C.
+2. Back up the current project.
+3. Extract this ZIP into your project folder.
+4. Replace app.py and the supplied src files.
+5. Keep your existing .env and data folders, including the saved FAISS index.
+6. Ensure GROQ_API_KEY is set in .env and keep it private.
+7. Install requirements if needed: python -m pip install -r requirements.txt
+8. Run: python -m streamlit run app.py
+
+## Test
+1. Upload and process at least two different academic documents.
+2. Scroll to Multi-Document Comparison.
+3. Select both documents.
+4. Choose Comprehensive comparison.
+5. Click Compare Documents.
+6. Review similarities, differences, unique information and source references.
+7. Download the Markdown report.
+
+## Notes
+- Comparison uses the indexed text, not original binary files.
+- To keep prompt size and API usage controlled, up to 6,500 characters are included per document and up to four documents can be selected at once.
+- If a document is very long, the comparison is based on the first available indexed chunks, so it may not cover every page.
+- The model must not be treated as authoritative: verify important comparisons against the original files.
+- The feature uses openai/gpt-oss-120b and may be subject to Groq token limits.

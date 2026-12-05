@@ -1,0 +1,44 @@
+# Phase 6 – User Authentication, Database and Personal Workspace
+
+## What's added
+- Account registration with username, email and password.
+- Sign-in using username or email.
+- Passwords are stored as salted PBKDF2-HMAC-SHA256 hashes, never as plain text.
+- SQLite database (`data/accounts.sqlite3`) stores account records.
+- Each account gets a separate local workspace under `data/workspaces/user_<id>/`.
+- Each user's uploads, FAISS index, document metadata, and chat history are stored separately.
+- Logout button in the sidebar.
+
+## Installation
+1. Stop Streamlit with Ctrl+C.
+2. Back up your existing project folder, especially `data/`.
+3. Extract this ZIP into your project folder and replace `app.py` and supplied `src` files.
+4. Keep `.env` and `requirements.txt`; install requirements if needed:
+   `python -m pip install -r requirements.txt`
+5. Start:
+   `python -m streamlit run app.py`
+
+## First-time setup
+1. Open the app.
+2. Select Create account.
+3. Enter a username, email, and password (minimum 8 characters).
+4. Sign in.
+5. Upload documents; they will be saved in your account's workspace.
+6. Log out and create another account to verify its workspace is separate.
+
+## Important migration note
+This version creates a new workspace for each account. Existing files in the old shared `data/documents/uploads` and `data/vectorstore` folders are not automatically copied into a new user's workspace. Keep your old `data` folder as a backup. If you need your old indexed documents in your account, re-upload and process them after signing in, or ask for a controlled migration.
+
+## Security and deployment notes
+- This is a local/student-project authentication implementation, not a production identity service.
+- Use HTTPS and a secure deployment environment before exposing the app publicly.
+- Protect `data/accounts.sqlite3`, `data/workspaces/`, `.env`, and backups.
+- Do not commit passwords, API keys, account databases, or user uploads to GitHub.
+- Password reset, email verification, role-based administration, and cloud database synchronization are not included in this phase.
+- SQLite is suitable for a single-instance local project; use a managed database and proper session/security controls for multi-instance public deployment.
+
+## Account-isolation bug fix
+- The app now detects when the signed-in account changes in the same Streamlit browser session.
+- It clears the previous account's in-memory FAISS object, document list, chat list, pending question, and generated summary/extraction/comparison/analytics results before loading the new account's workspace.
+- Logout also clears these account-specific session values. The files on disk are not deleted; they remain in the correct `data/workspaces/user_<id>/` folder.
+- This fixes the issue where search results or previous account content could remain visible after signing into a different account in the same browser session.

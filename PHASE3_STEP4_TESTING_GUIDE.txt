@@ -1,0 +1,31 @@
+# Phase 3 – Step 4: Testing and Validation
+
+## Automated offline tests
+This package includes unit tests for the structured extraction parser, CSV export, and Markdown report generator. These tests do not call Groq and do not require a live API key.
+
+Run from the project root:
+```bash
+python -m unittest discover -s tests -v
+```
+
+These local tests require the project's Python dependencies to be installed first (`python -m pip install -r requirements.txt`).
+
+## Manual validation checklist
+- [ ] Upload and process a text-based PDF without an exception.
+- [ ] Ask a factual question and check that the answer is supported by the PDF.
+- [ ] Check that displayed source pages are relevant.
+- [ ] Generate a Short Summary and compare its claims with the original PDF.
+- [ ] Generate a Detailed Summary and check that it does not invent examples or definitions.
+- [ ] Generate a Chapter-wise Summary and verify headings against the PDF.
+- [ ] Extract Definitions and verify each definition against the source.
+- [ ] Extract Key concepts and Important points.
+- [ ] Extract Dates and events, checking dates carefully.
+- [ ] Extract Formulas and equations, checking symbols, values, and units.
+- [ ] Check page/slide references against the document.
+- [ ] Confirm the structured table contains the same information as the extraction.
+- [ ] Download and open the CSV file.
+- [ ] Download and open the Markdown report.
+- [ ] Upload a second document and verify its results are not mixed with the first.
+
+## Important
+Passing the automated tests verifies local formatting/export logic only. It does not prove that Groq-generated summaries or extracted facts are accurate. Check important content against the original document. Groq rate limits may prevent live model tests; the offline tests do not consume Groq tokens.

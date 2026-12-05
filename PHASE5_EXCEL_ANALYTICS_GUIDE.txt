@@ -1,0 +1,35 @@
+# Phase 5 – Excel Analytics and Report Generator
+
+## What's added
+- Supports analysis of uploaded XLSX, XLS, and CSV files.
+- Select a workbook and worksheet.
+- Preview the first 20 rows.
+- Show row/column counts, missing cells, duplicate rows.
+- Numeric statistics (count, mean, standard deviation, min, quartiles, max).
+- Categorical frequency summaries.
+- Numeric distribution charts, categorical bar charts, and correlation matrix.
+- Download a Markdown analytics report.
+
+## Installation
+1. Stop Streamlit with Ctrl+C.
+2. Back up your current project.
+3. Extract this ZIP into your project folder and replace app.py and the supplied src files.
+4. Keep your .env and data folders. Do not delete the saved FAISS index or original uploads.
+5. Install dependencies if needed: python -m pip install -r requirements.txt
+6. Run: python -m streamlit run app.py
+
+## Test
+1. Upload and process a CSV or Excel workbook.
+2. Scroll to Excel Analytics and Report Generator.
+3. Select the file and worksheet.
+4. Review the data preview.
+5. Click Analyze Spreadsheet.
+6. Review metrics, charts, missing values, duplicates, and correlations.
+7. Download the Markdown report.
+
+## Important
+- Analytics is local and does not call Groq, so it does not consume Groq tokens.
+- The current feature is descriptive analytics, not a predictive model.
+- Correlation does not establish causation.
+- Date, currency, and numeric columns must be parsed correctly by pandas to be included in numeric statistics.
+- Existing uploaded file bytes are read from data/documents/uploads using the SHA-256 filename stored in uploaded_documents.json. Do not remove that folder if you want to analyze previously uploaded spreadsheets.
